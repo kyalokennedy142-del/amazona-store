@@ -1,75 +1,79 @@
 // src/App.jsx
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HomePage from './pages/HomePage';
+import ShopPage from './pages/ShopPage';
 import ProductPage from './pages/ProductPage';
 import CartPage from './pages/CartPage';
+import CheckoutPage from './pages/CheckoutPage';
+import OrderSuccessPage from './pages/OrderSuccessPage';
+import OrderHistoryPage from './pages/OrderHistoryPage';
+import ProfilePage from './pages/ProfilePage';
 import SignInPage from './pages/auth/SignInPage';
 import RegisterPage from './pages/auth/RegisterPage';
-import CheckoutPage from './pages/CheckoutPage';
-import OrderHistoryPage from './pages/OrderHistoryPage';
 import AdminLayout from './pages/admin/AdminLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminProductList from './pages/admin/AdminProductList';
-import AdminProductEdit from './pages/admin/AdminProductEdit';
-import AdminUserList from './pages/admin/AdminUserList';
 import AdminOrderList from './pages/admin/AdminOrderList';
-import OrderSuccessPage from './pages/OrderSuccessPage';
+import AdminUserList from './pages/admin/AdminUserList';
+import ProtectedRoute from './routes/ProtectedRoute';
+import NotFoundPage from './pages/NotFoundPage';
+import ContactPage from './pages/ContactPage';
+import FAQPage from './pages/FAQPage';
+import ShippingInfoPage from './pages/ShippingInfoPage';
+import ReturnsPage from './pages/ReturnsPage';
 
 
-// Protected route wrapper
-const ProtectedRoute = ({ children }) => {
+ 
+
+
+export default function App() {
   const { isAuthenticated } = useAuthStore();
-  return isAuthenticated ? children : <Navigate to="/signin" replace />;
-};
 
-// Admin-only route wrapper
-const AdminRoute = ({ children }) => {
-  const { user, isAuthenticated } = useAuthStore();
-  if (!isAuthenticated) return <Navigate to="/signin" replace />;
-  if (!user?.isAdmin) return <Navigate to="/" replace />;
-  return children;
-};
-
-function App() {
   return (
     <BrowserRouter>
-      <div className="flex flex-col min-h-screen bg-surface text-white">
+      <div className="flex flex-col min-h-screen">
         <Navbar />
-        <main className="flex-grow container mx-auto px-4 py-8">
+        
+        {/* ✅ GLOBAL CENTERED WRAPPER - Fixes left-alignment on ALL pages */}
+        <main className="grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <Routes>
-            {/* Public Routes */}
+            {/* Public */}
             <Route path="/" element={<HomePage />} />
+            <Route path="/shop" element={<ShopPage />} />
             <Route path="/product/:slug" element={<ProductPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/signin" element={<SignInPage />} />
             <Route path="/register" element={<RegisterPage />} />
-            <Route path="/order-success" element={<OrderSuccessPage />} />
-
+            <Route path="/categories" element={<ShopPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="/shipping" element={<ShippingInfoPage />} />
+            <Route path="/returns" element={<ReturnsPage />} />
             
-            {/* Protected User Routes */}
+            {/* Protected */}
             <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
+            <Route path="/order-success" element={<ProtectedRoute><OrderSuccessPage /></ProtectedRoute>} />
             <Route path="/order-history" element={<ProtectedRoute><OrderHistoryPage /></ProtectedRoute>} />
+            <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
             
-            {/* Admin Routes (Nested) */}
-            <Route path="/admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
+            {/* Admin */}
+            <Route path="/admin" element={<ProtectedRoute isAdmin={true}><AdminLayout /></ProtectedRoute>}>
               <Route index element={<AdminDashboard />} />
               <Route path="products" element={<AdminProductList />} />
-              <Route path="products/:id/edit" element={<AdminProductEdit />} />
-              <Route path="users" element={<AdminUserList />} />
               <Route path="orders" element={<AdminOrderList />} />
+              <Route path="users" element={<AdminUserList />} />
             </Route>
             
-            {/* Catch-all */}
-            <Route path="*" element={<div className="text-center text-white py-20">404 - Page Not Found</div>} />
+            {/* Fallback */}
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>
+        
         <Footer />
       </div>
     </BrowserRouter>
   );
 }
-
-export default App;

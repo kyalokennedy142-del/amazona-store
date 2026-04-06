@@ -52,7 +52,7 @@ export default function AdminUserList() {
             <tbody className="divide-y divide-border">
               {users.map(u => (
                 <tr key={u._id} className="hover:bg-border/30 transition">
-                  <td className="p-4 text-muted text-xs truncate max-w-[100px]">{u._id}</td>
+                  <td className="p-4 text-muted text-xs truncate max-w-25">{u._id}</td>
                   <td className="p-4 text-white font-medium">{u.name}</td>
                   <td className="p-4 text-muted">{u.email}</td>
                   <td className="p-4">

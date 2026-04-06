@@ -61,7 +61,7 @@ export default function AdminProductList() {
             <tbody className="divide-y divide-border">
               {products.map(p => (
                 <tr key={p._id} className="hover:bg-border/30 transition">
-                  <td className="p-4 text-muted text-xs truncate max-w-[120px]">{p._id}</td>
+                  <td className="p-4 text-muted text-xs truncate max-w-30">{p._id}</td>
                   <td className="p-4 text-white font-medium">{p.name}</td>
                   <td className="p-4 text-gold">${p.price}</td>
                   <td className="p-4 text-muted">{p.category}</td>

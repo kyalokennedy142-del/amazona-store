@@ -21,8 +21,18 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-app.use(cors({ origin: 'http://localhost:5173', credentials: true }));
-app.use(express.json());
+// Allow GitHub Pages + Render + localhost
+app.use(cors({
+  origin: [
+    'https://kyalokennedy142-del.github.io', // ✅ GitHub Pages production
+    'http://localhost:5174', // ✅ Your dev server port
+    'http://localhost:4173', // ✅ Vite preview port
+    'http://127.0.0.1:4173', // ✅ Alternative preview URL
+    'http://localhost:5000', // ✅ Backend self-reference
+    'https://amazona-backend-syuo.onrender.com', // ✅ Render production
+  ],
+  credentials: true, // Allow cookies and auth headers
+}));
 
 // MongoDB Connection
 const connectDB = async () => {
@@ -39,6 +49,13 @@ connectDB();
 // Health check
 app.get('/', (req, res) => {
   res.json({ status: 'online', message: '🛒 Amazona API Ready', port: PORT });
+});// In backend/server.js, before app.listen():
+app.get('/api/health', (req, res) => {
+  res.json({ 
+    status: 'ok', 
+    message: 'Amazona backend is running',
+    timestamp: new Date().toISOString()
+  });
 });
 
 // ─────────────────────────────────────

@@ -46,7 +46,7 @@ export default function AdminOrderList() {
             <tbody className="divide-y divide-border">
               {orders.map(o => (
                 <tr key={o._id} className="hover:bg-border/30 transition">
-                  <td className="p-4 text-muted text-xs truncate max-w-[100px]">{o._id}</td>
+                  <td className="p-4 text-muted text-xs truncate max-w-25">{o._id}</td>
                   <td className="p-4 text-white">{o.user?.name || 'Guest'}</td>
                   <td className="p-4 text-muted">{new Date(o.createdAt).toLocaleDateString()}</td>
                   <td className="p-4 text-gold font-bold">${o.totalPrice}</td>

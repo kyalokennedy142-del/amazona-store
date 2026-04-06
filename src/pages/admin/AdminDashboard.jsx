@@ -86,7 +86,7 @@ function AdminDashboard() {
               ) : (
                 stats?.recentOrders?.map(order => (
                   <tr key={order._id} className="hover:bg-border/20 transition">
-                    <td className="p-4 text-muted text-xs truncate max-w-[120px]">{order._id}</td>
+                    <td className="p-4 text-muted text-xs truncate max-w-30">{order._id}</td>
                     <td className="p-4 text-white">{order.user?.name || 'Guest'}</td>
                     <td className="p-4 text-muted text-sm">{new Date(order.createdAt).toLocaleDateString()}</td>
                     <td className="p-4">
