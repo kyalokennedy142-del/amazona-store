@@ -1,0 +1,1 @@
+import{t as e}from"./vendor-utils-Bi4Y6QfJ.js";var t=e.create({baseURL:`https://amazona-backend-syuo.onrender.com/api`}),n=async e=>{let{data:n}=await t.post(`/auth/register`,e);return n},r=async e=>{let{data:n}=await t.post(`/auth/login`,e);return n};export{n,r as t};
