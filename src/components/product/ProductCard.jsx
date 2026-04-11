@@ -3,8 +3,9 @@ import { Link } from 'react-router-dom';
 import { ShoppingCart, Eye, Heart } from 'lucide-react';
 import { formatCurrency } from '../../utils/formatters';
 import { useCartStore } from '../../store/cartStore';
+import { memo } from 'react';
 
-export default function ProductCard({ product }) {
+function ProductCard({ product }) {
   const { addToCart } = useCartStore();
 
   const handleAddToCart = (e) => {
@@ -146,3 +147,5 @@ export default function ProductCard({ product }) {
     </div>
   );
 }
+
+export default memo(ProductCard);

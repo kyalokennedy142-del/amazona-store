@@ -1,6 +1,6 @@
 // src/pages/HomePage.jsx
 import { useState, useEffect } from 'react';
-import { fetchProducts } from '../services/products';
+import { fetchFeaturedProducts } from '../services/products';
 import ProductCard from '../components/product/ProductCard';
 import { Link } from 'react-router-dom';
 import { Loader2, AlertCircle, ShoppingBag, Truck, ShieldCheck, RotateCcw, Sparkles } from 'lucide-react';
@@ -13,7 +13,7 @@ export default function HomePage() {
   useEffect(() => {
     const loadProducts = async () => {
       try {
-        const data = await fetchProducts();
+        const data = await fetchFeaturedProducts(8); // Load only 8 featured products
         setProducts(data);
       } catch (err) {
         setError('Failed to load products. Is the backend running?');
