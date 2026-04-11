@@ -1,5 +1,5 @@
 // src/App.jsx
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import { useAuthStore } from './store/authStore';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
@@ -33,7 +33,7 @@ export default function App() {
   const { isAuthenticated } = useAuthStore();
 
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <HashRouter>
       <div className="flex flex-col min-h-screen">
         <Navbar />
         
@@ -74,6 +74,6 @@ export default function App() {
         
         <Footer />
       </div>
-    </BrowserRouter>
+    </HashRouter>
   );
 }

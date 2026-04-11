@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     tailwindcss(),  // ← Use this instead of PostCSS config
   ],
-  base: '/amazona-store/', // ✅ GitHub Pages requires this base path
+  base: './', // Use relative base paths for GitHub Pages asset loading
   server: {
     port: 5174,
   },
