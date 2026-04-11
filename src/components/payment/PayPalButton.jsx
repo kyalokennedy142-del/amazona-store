@@ -56,7 +56,7 @@ export default function PayPalButton({ orderId, totalPrice }) {
           try {
             const capture = await actions.order.capture();
             await axios.post(
-              `${import.meta.env.VITE_API_URL || 'http://localhost:5000/api'}/payments/verify-paypal`,
+              `${import.meta.env.VITE_API_URL || (import.meta.env.MODE === 'development' ? 'http://localhost:5000/api' : 'https://amazona-backend-syuo.onrender.com/api')}/payments/verify-paypal`,
               {
                 orderId,
                 paypalPaymentId: capture.id,
